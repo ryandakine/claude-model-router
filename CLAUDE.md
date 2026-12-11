@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Dashboard work lives in `dashboard/`; the benchmark instructions below do not apply to it.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## What this repo is
