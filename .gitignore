@@ -72,3 +72,7 @@ recap/
 
 # Local manual test notes
 manual-skill-testing.md
+
+# Usage dashboard local state
+dashboard/local/
+*.token
