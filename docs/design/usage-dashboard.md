@@ -239,7 +239,7 @@ Snippet files only: `dashboard/waybar/config-snippet.jsonc` (`custom/claude-usag
 
 ### 5.9 Contracts (exact JSON shapes)
 
-These two shapes are the only coupling between collector, server, page and readouts. Times are epoch seconds (UTC). Costs are API-price equivalent USD, rounded to cents. Unknown or unavailable values are `null`, never omitted.
+These two shapes are the only coupling between collector, server, page and readouts. Times are epoch seconds (UTC). Costs are API-price equivalent USD, rounded to cents. Unknown or unavailable values are `null`, never omitted. Other accounts extend both shapes; see [usage-accounts.md](usage-accounts.md).
 
 Snapshot, the body of `POST /api/ingest`:
 
@@ -398,5 +398,6 @@ Rollback: `install.sh <part> uninstall` on each host. Nothing else on any host c
 
 ## Change log
 
+- v3 (2026-12-14): other accounts (Gemini, Codex, activity) join the same page and the same `/api/summary`. The snapshot schema becomes 2, which the server accepts alongside 1. Details, decisions and tests are in [usage-accounts.md](usage-accounts.md).
 - v2 (2026-12-11): applied the confirmed findings of the outside plan review (Gemini 4 Neon, verdict APPROVE WITH CHANGES). Correctness: expired meter after the weekly reset; projection elapsed time measured to the reading, not now; `resets_at` jitter tolerance; upsert keeps identity columns and replaces token columns together; dedupe key fallback and `NOT NULL`; bounded climb bands inside the current window; stale "right now" sessions from sleeping hosts dropped; collector-side sanitizing so a valid host is never rejected; one SQLite connection behind one lock plus a socket timeout; binary-mode reading; cache-write remainder rule; exit codes, `flock` and a side-effect-free `--dry-run`; zone kept when stale or offline; `isSidechain` counts as a helper. Security: applet opens URLs without a shell and only `https://`; config through `LoadCredential`; storage-side ingest limits; HTTPS required for the collector; `hide_projects`; CSSOM rule for the CSP; automated repo-hygiene test. Facts: St and GTK3 CSS limits (timer-driven gradient in the applet, keyframes over solid colors in Waybar); five-part `enabled-applets` entries with `next-applet-id`; `OnCalendar` plus `Type=oneshot` for the timer. Scope cuts: one shared token instead of per-host tokens; no account hash, no prices-version warnings, trivial `/healthz`; no weekly sessions table; Waybar as a hand-installed snippet. Tests: T2, T3, T4, T11, T15, T16 sharpened; T17-T27 added.
 - v1 (2026-12-11): first draft.
